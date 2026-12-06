@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: amazonbooks_dbt
+    schema: bronze
+
+    tables:
+      - name: books
+        description: "Raw book data loaded from books.csv."
+
+      - name: education_levels
+        description: "Raw education levels loaded from education_levels.csv."
+
+      - name: occupations
+        description: "Raw occupations loaded from occupations.csv."
+
+      - name: users
+        description: "Raw user data loaded from users.csv."
+
+      - name: ratings
+        description: "Raw book ratings loaded from ratings.csv."

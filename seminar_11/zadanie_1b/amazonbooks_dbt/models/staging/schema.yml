@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_books
+    description: Cleaned book records.
+    columns:
+      - name: isbn
+        data_tests:
+          - not_null
+
+  - name: stg_users
+    description: Cleaned user records.
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_occupations
+    description: Cleaned occupation records.
+    columns:
+      - name: occupation_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_education_levels
+    description: Cleaned education level records.
+    columns:
+      - name: education_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_ratings
+    description: Cleaned book rating records.
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: isbn
+        data_tests:
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+
+      - name: rating
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: rating_timestamp
+        data_tests:
+          - not_null
