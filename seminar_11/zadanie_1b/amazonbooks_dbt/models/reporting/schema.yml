@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: rpt_ratings_by_education
+    description: Average book ratings by user education level.
+    columns:
+      - name: education_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: rating_count
+        data_tests:
+          - not_null
+
+      - name: avg_rating
+        data_tests:
+          - not_null
+
+  - name: rpt_monthly_ratings
+    description: Monthly book rating activity.
+    columns:
+      - name: month_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month_start
+        data_tests:
+          - unique
+          - not_null
+
+      - name: rating_count
+        data_tests:
+          - not_null
+
+  - name: rpt_top_10_books
+    description: Top 10 books ranked by number of ratings.
+    columns:
+      - name: book_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: rating_count
+        data_tests:
+          - not_null
+
+      - name: avg_rating
+        data_tests:
+          - not_null

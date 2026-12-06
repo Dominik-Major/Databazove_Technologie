@@ -1,0 +1,194 @@
+version: 2
+
+models:
+  - name: dim_author
+    description: Book author dimension.
+    columns:
+      - name: author_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: author_name
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_publisher
+    description: Book publisher dimension.
+    columns:
+      - name: publisher_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: publisher_name
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_occupation
+    description: User occupation dimension.
+    columns:
+      - name: occupation_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_education
+    description: User education dimension.
+    columns:
+      - name: education_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_year
+    description: Calendar year dimension.
+    columns:
+      - name: year_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_month
+    description: Calendar month dimension.
+    columns:
+      - name: month_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: year_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_year')
+                field: year_id
+
+  - name: dim_date
+    description: Calendar date dimension.
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_month')
+                field: month_id
+
+  - name: dim_book
+    description: Book dimension with author and publisher references.
+    columns:
+      - name: book_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: isbn
+        data_tests:
+          - unique
+          - not_null
+
+      - name: author_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_author')
+                field: author_id
+
+      - name: publisher_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_publisher')
+                field: publisher_id
+
+  - name: dim_user
+    description: SCD Type 2 user dimension.
+    columns:
+      - name: user_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+
+      - name: occupation_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_occupation')
+                field: occupation_id
+
+      - name: education_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_education')
+                field: education_id
+
+      - name: valid_from
+        data_tests:
+          - not_null
+
+      - name: is_current
+        data_tests:
+          - not_null
+
+  - name: fact_ratings
+    description: One record per book rating.
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: book_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_book')
+                field: book_id
+
+      - name: user_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_key
+
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: rating
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: rating_timestamp
+        data_tests:
+          - not_null
